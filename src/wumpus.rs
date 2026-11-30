@@ -37,10 +37,27 @@ const CAVE: [[u32; 3]; 20] = [
     [13, 16, 19],
 ];
 
-// TODO: recursive. True if `target` appears in `values`.
-pub fn contains(_values: &[u32], _target: u32) -> bool {
-    todo!("Implement contains")
+/// Returns `true` if `target` appears anywhere in `values`.
+///
+/// # Parameters
+/// - `values`: Slice of room numbers to search recursively.
+/// - `target`: Room number to look for.
+///
+/// # Returns
+/// `true` if `target` is in `values`, or `false` if `values` is empty or `target` is absent.
+///
+/// # Preconditions
+/// None; handles empty slices safely.
+pub fn contains(values: &[u32], target: u32) -> bool {
+    if values.is_empty() {
+        false
+    } else if values[0] == target {
+        true
+    } else {
+        contains(&values[1..], target)
+    }
 }
+
 
 // TODO: recursive. True if no value appears twice in `values`. Use `contains`.
 pub fn all_distinct(_values: &[u32]) -> bool {
