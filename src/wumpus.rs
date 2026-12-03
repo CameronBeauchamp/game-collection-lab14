@@ -92,15 +92,46 @@ pub fn is_exit(room: u32, target: u32) -> bool {
     contains(&exits(room), target)
 }
 
-pub fn print_warnings(room: u32, pit: u32, bats: u32, wumpus: u32) {
-    let [a, b, c] = exits(room);
-    if a == pit || b == pit || c == pit {
+/// Prints sensory warnings for hazards in rooms adjacent to `room`.
+///
+/// Each warning prints at most once even if multiple neighboring rooms contain
+/// the same hazard type.
+///
+/// # Parameters
+/// - `room`: Current 1-based room number (`1..=ROOM_COUNT`).
+/// - `pits`: Slice of room numbers containing bottomless pits.
+/// - `bats`: Slice of room numbers containing giant bats.
+/// - `wumpus`: Room number occupied by the Wumpus.
+///
+/// # Returns
+/// None (`()`); prints applicable warnings to standard output.
+///
+/// # Preconditions
+/// `room` must be between `1` and `ROOM_COUNT` (`20`), inclusive.
+pub fn print_warnings(room: u32, pits: &[u32], bats: &[u32], wumpus: u32) {
+    let mut has_pit = false;
+    let mut has_bats = false;
+    let mut has_wumpus = false;
+
+    for exit in exits(room) {
+        if contains(pits, exit) {
+            has_pit = true;
+        }
+        if contains(bats, exit) {
+            has_bats = true;
+        }
+        if exit == wumpus {
+            has_wumpus = true;
+        }
+    }
+
+    if has_pit {
         println!("You feel a draft.");
     }
-    if a == bats || b == bats || c == bats {
+    if has_bats {
         println!("You hear rustling.");
     }
-    if a == wumpus || b == wumpus || c == wumpus {
+    if has_wumpus {
         println!("You smell a Wumpus.");
     }
 }
@@ -166,7 +197,8 @@ pub fn play() {
         println!();
         let [a, b, c] = exits(player);
         println!("You are in room {player}. Exits: {a}, {b}, {c}.");
-        print_warnings(player, pit, bats, wumpus);
+        print_warnings(player, &[pit], &[bats], wumpus);
+
         print!("Move or shoot (m/s)? ");
         io::stdout().flush().expect("failed to flush output");
         let action = read_line_trimmed().to_ascii_lowercase();
