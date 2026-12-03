@@ -58,9 +58,22 @@ pub fn contains(values: &[u32], target: u32) -> bool {
     }
 }
 
-// TODO: recursive. True if no value appears twice in `values`. Use `contains`.
-pub fn all_distinct(_values: &[u32]) -> bool {
-    todo!("Implement all_distinct")
+/// Reports whether every element in `values` is unique.
+///
+/// # Parameters
+/// - `values`: Slice of `u32` room numbers to check for duplicates.
+///
+/// # Returns
+/// `true` if no number appears more than once in `values` (including empty or
+/// single-element slices), or `false` if any duplicate exists.
+///
+/// # Preconditions
+/// None; valid for any slice of `u32` values.
+pub fn all_distinct(values: &[u32]) -> bool {
+    match values {
+        [] | [_] => true,
+        [first, rest @ ..] => !contains(rest, *first) && all_distinct(rest),
+    }
 }
 
 /// Returns the three neighboring rooms connected to `room` in the 20-room cave.
