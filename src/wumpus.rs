@@ -58,7 +58,6 @@ pub fn contains(values: &[u32], target: u32) -> bool {
     }
 }
 
-
 // TODO: recursive. True if no value appears twice in `values`. Use `contains`.
 pub fn all_distinct(_values: &[u32]) -> bool {
     todo!("Implement all_distinct")
@@ -78,10 +77,19 @@ pub fn exits(room: u32) -> [u32; 3] {
     CAVE[(room - 1) as usize]
 }
 
-
+/// Reports whether `target` is directly reachable from `room`.
+///
+/// # Parameters
+/// - `room`: Current 1-based room number (`1..=ROOM_COUNT`).
+/// - `target`: Destination room number to check against `room`'s exits.
+///
+/// # Returns
+/// `true` if `target` is one of `room`'s three exits, or `false` otherwise.
+///
+/// # Preconditions
+/// `room` must be between `1` and `ROOM_COUNT` (`20`), inclusive.
 pub fn is_exit(room: u32, target: u32) -> bool {
-    let [a, b, c] = exits(room);
-    target == a || target == b || target == c
+    contains(&exits(room), target)
 }
 
 pub fn print_warnings(room: u32, pit: u32, bats: u32, wumpus: u32) {
@@ -105,7 +113,13 @@ pub fn place_hazards() -> (u32, u32, u32, u32) {
         let pit = rng.random_range(1..=8);
         let bats = rng.random_range(1..=8);
         let wumpus = rng.random_range(1..=8);
-        if player != pit && player != bats && player != wumpus && pit != bats && pit != wumpus && bats != wumpus {
+        if player != pit
+            && player != bats
+            && player != wumpus
+            && pit != bats
+            && pit != wumpus
+            && bats != wumpus
+        {
             return (player, pit, bats, wumpus);
         }
     }
@@ -217,7 +231,10 @@ mod tests {
     fn cave_is_symmetric() {
         for a in 1..=ROOM_COUNT {
             for b in exits_of(a) {
-                assert!(exits_of(b).contains(&a), "room {b} does not lead back to room {a}");
+                assert!(
+                    exits_of(b).contains(&a),
+                    "room {b} does not lead back to room {a}"
+                );
             }
         }
     }
