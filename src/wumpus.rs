@@ -1,9 +1,4 @@
-// Hunt the Wumpus: an 8-room cube, one pit, one bat room, one Wumpus. Provided code.
-//
-// TODO (Lab 14): refactor this into a 20-room cave stored as a table, with two pits and
-// two bat rooms.
-// TODO: remove the next line once every item below is used.
-#![allow(dead_code)]
+//! Hunt the Wumpus: a 20-room cave stored as a table, with two pits, two bat rooms, and one Wumpus.
 
 use crate::input::{read_int, read_line_trimmed};
 use rand::RngExt;
@@ -182,7 +177,7 @@ pub fn shoot(target: u32, wumpus: u32) -> bool {
 }
 
 pub fn bat_destination() -> u32 {
-    rand::rng().random_range(1..=8)
+    rand::rng().random_range(1..=ROOM_COUNT)
 }
 
 /// With probability 3/4 the Wumpus moves to a random exit; otherwise it stays.
@@ -202,7 +197,8 @@ pub fn wake_wumpus(wumpus: u32) -> u32 {
 
 fn read_exit(room: u32, prompt: &str) -> u32 {
     loop {
-        let target = read_int(prompt, 1, 8);
+        let target = read_int(prompt, 1, ROOM_COUNT);
+
         if is_exit(room, target) {
             return target;
         }
@@ -310,6 +306,9 @@ mod tests {
     fn hazards_are_distinct() {
         for _ in 0..200 {
             let (player, [pit_a, pit_b], [bat_a, bat_b], wumpus) = place_hazards();
+            for room in [player, pit_a, pit_b, bat_a, bat_b, wumpus] {
+                assert!((1..=ROOM_COUNT).contains(&room));
+            }
             assert!(all_distinct(&[player, pit_a, pit_b, bat_a, bat_b, wumpus]));
         }
     }
