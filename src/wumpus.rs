@@ -209,11 +209,24 @@ fn read_exit(room: u32, prompt: &str) -> u32 {
         println!("That is not an exit.");
     }
 }
+/// Runs an interactive Hunt the Wumpus session in the 20-room cave.
+///
+/// Places the player, hazards, and Wumpus in distinct rooms, prints sensory
+/// warnings on each turn, and loops until the player wins or loses.
+///
+/// # Parameters
+/// None.
+///
+/// # Returns
+/// None (`()`).
+///
+/// # Preconditions
+/// Standard input and output must be available for interactive turn prompts.
 
 pub fn play() {
     let (mut player, pits, bats, mut wumpus) = place_hazards();
 
-    let mut arrows = 3;
+    let mut arrows = ARROWS;
     println!("You enter the cave with {arrows} arrows.");
     loop {
         println!();
