@@ -31,7 +31,12 @@ pub fn count_neighbors(grid: &Grid, row: usize, col: usize) -> u8 {
             }
             let r = row as i32 + dr;
             let c = col as i32 + dc;
-            if r >= 0 && r < ROWS as i32 && c >= 0 && c < COLS as i32 && grid[r as usize][c as usize] {
+            if r >= 0
+                && r < ROWS as i32
+                && c >= 0
+                && c < COLS as i32
+                && grid[r as usize][c as usize]
+            {
                 count += 1;
             }
         }
@@ -97,7 +102,9 @@ pub fn play() {
         if generation < generations {
             println!("Press Enter for the next generation.");
             let mut wait = String::new();
-            let bytes = io::stdin().read_line(&mut wait).expect("failed to read input");
+            let bytes = io::stdin()
+                .read_line(&mut wait)
+                .expect("failed to read input");
             if bytes == 0 {
                 return;
             }
@@ -159,7 +166,10 @@ mod tests {
     #[test]
     fn blinker_is_horizontal_after_one() {
         let start = grid_from(&[(4, 10), (5, 10), (6, 10)]);
-        assert_eq!(next_generation(&start), grid_from(&[(5, 9), (5, 10), (5, 11)]));
+        assert_eq!(
+            next_generation(&start),
+            grid_from(&[(5, 9), (5, 10), (5, 11)])
+        );
     }
 
     #[test]

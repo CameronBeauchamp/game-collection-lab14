@@ -43,7 +43,11 @@ pub fn parse_coord(text: &str) -> Option<(usize, usize)> {
 
 pub fn can_place(board: &Board, row: usize, col: usize, len: usize, horizontal: bool) -> bool {
     for i in 0..len {
-        let (r, c) = if horizontal { (row, col + i) } else { (row + i, col) };
+        let (r, c) = if horizontal {
+            (row, col + i)
+        } else {
+            (row + i, col)
+        };
         if r >= SIZE || c >= SIZE || board[r][c] != Cell::Water {
             return false;
         }
@@ -72,7 +76,13 @@ pub fn print_board(board: &Board, reveal_ships: bool) {
         for col in 0..SIZE {
             let symbol = match board[row][col] {
                 Cell::Water => '~',
-                Cell::Ship => if reveal_ships { 'S' } else { '~' },
+                Cell::Ship => {
+                    if reveal_ships {
+                        'S'
+                    } else {
+                        '~'
+                    }
+                }
                 Cell::Hit => 'X',
                 Cell::Miss => 'o',
             };
@@ -104,7 +114,11 @@ pub fn read_placement(board: &Board, len: usize) -> (usize, usize, bool) {
                 continue;
             }
         };
-        let (last_row, last_col) = if horizontal { (row, col + len - 1) } else { (row + len - 1, col) };
+        let (last_row, last_col) = if horizontal {
+            (row, col + len - 1)
+        } else {
+            (row + len - 1, col)
+        };
         if last_row >= SIZE || last_col >= SIZE {
             println!("The ship does not fit on the board there.");
             continue;

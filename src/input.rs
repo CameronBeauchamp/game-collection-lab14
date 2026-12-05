@@ -4,7 +4,9 @@ use std::io::{self, Write};
 /// Read one line from standard input and trim it. Ends the program if the input is closed.
 pub fn read_line_trimmed() -> String {
     let mut line = String::new();
-    let bytes = io::stdin().read_line(&mut line).expect("failed to read input");
+    let bytes = io::stdin()
+        .read_line(&mut line)
+        .expect("failed to read input");
     if bytes == 0 {
         println!();
         std::process::exit(0);

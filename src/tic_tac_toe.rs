@@ -63,7 +63,11 @@ pub fn is_full(board: &Board) -> bool {
 }
 
 fn line_winner(a: char, b: char, c: char) -> Option<char> {
-    if a != ' ' && a == b && b == c { Some(a) } else { None }
+    if a != ' ' && a == b && b == c {
+        Some(a)
+    } else {
+        None
+    }
 }
 
 pub fn winner(board: &Board) -> Option<char> {
@@ -95,7 +99,10 @@ pub fn computer_move(board: &Board) -> (usize, usize) {
 fn play_one_game() {
     let mut board = new_board();
     let mut human_turn = rand::rng().random_range(0..2) == 0;
-    println!("{} goes first.", if human_turn { "You" } else { "The computer" });
+    println!(
+        "{} goes first.",
+        if human_turn { "You" } else { "The computer" }
+    );
     loop {
         print_board(&board);
         if human_turn {
